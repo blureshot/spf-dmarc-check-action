@@ -1,0 +1,22 @@
+name: "SPF and DMARC check"
+description: "Lint SPF mechanisms, direct DNS lookup budgets and DMARC policy tags offline."
+branding:
+  icon: check-circle
+  color: blue
+inputs:
+  path:
+    description: File to validate relative to the workspace
+    required: true
+outputs:
+  errors:
+    description: Number of findings
+    value: ${{ steps.validate.outputs.errors }}
+runs:
+  using: composite
+  steps:
+    - id: validate
+      shell: bash
+      env:
+        FILE_PATH: ${{ inputs.path }}
+      run: |
+          python3 "$GITHUB_ACTION_PATH/check.py" -- "$FILE_PATH"
